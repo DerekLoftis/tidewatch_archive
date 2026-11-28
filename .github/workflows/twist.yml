@@ -75,6 +75,15 @@ jobs:
           GH_TOKEN: ${{ secrets.TWIST_OBS_TOKEN || github.token }}
         run: python twist/run_month.py --month "${{ steps.skip.outputs.month }}" --work /tmp/twist --out out
 
+      # The second TWiST: the same stations graded from the GitHub stand-ins built in parallel with
+      # web4 (standin_<cycle>.tar.gz on site-YYYY-MM, from 2026-11-29); twist_<st>_standin.html
+      - name: Build the stand-in TWiST
+        if: steps.skip.outputs.done != 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.TWIST_OBS_TOKEN || github.token }}
+        run: python twist/run_month.py --month "${{ steps.skip.outputs.month }}" --work /tmp/twist_standin --out out --variant standin
+
       - name: Upload pages and month data
         if: steps.skip.outputs.done != 'true'
         env:
@@ -86,8 +95,10 @@ jobs:
               --title "TWiST month data" \
               --notes "Built month data for the TWiST diagnostics pages, one twist_data_YYYY-MM.tar.gz per month. Each monthly run downloads these to rebuild every station's page with all months."
           gh release upload twist-data -R "$GITHUB_REPOSITORY" --clobber "out/twist_data_$MONTH.tar.gz"
+          [ -f "out/twist_data_standin_$MONTH.tar.gz" ] && \
+            gh release upload twist-data -R "$GITHUB_REPOSITORY" --clobber "out/twist_data_standin_$MONTH.tar.gz" || true
           gh release view twist-pages -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
             gh release create twist-pages -R "$GITHUB_REPOSITORY" \
               --title "TWiST diagnostics pages" \
               --notes "Tidewatch forecast diagnostics pages (TWiST): one self-contained twist_<station>.html per station with every archived month, plus a zip of all stations. Rebuilt monthly in place, so these download links are stable. Open a page in any browser; no network needed."
-          gh release upload twist-pages -R "$GITHUB_REPOSITORY" --clobber out/twist_*.html out/twist_all_stations.zip
+          gh release upload twist-pages -R "$GITHUB_REPOSITORY" --clobber out/twist_*.html out/twist_*all_stations.zip

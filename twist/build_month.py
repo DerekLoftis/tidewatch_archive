@@ -187,9 +187,15 @@ def site_runs(st, a, start, end):
         if not (start <= iss < end):
             continue
         month_tag = iss.strftime("%Y-%m")
+        src = os.path.join(d, "sources.csv")
+        if os.path.exists(src) and "reconstructed" in open(src).read():
+            # rebuilt afterwards from archived observations and P-ETSS (no archive to download)
+            out.append(dict(model="TW", slot=slot_of(iss), issued=iss, path=p, cycle=cyc + " (reconstructed)",
+                            stale=False, fetches=[], download=None))
+            continue
         out.append(dict(model="TW", slot=slot_of(iss), issued=iss, path=p, cycle=cyc, stale=False,
                         fetches=[], download=f"https://github.com/DerekLoftis/tidewatch_archive/releases/"
-                        f"download/site-{month_tag}/site_{cyc}.tar.gz"))
+                        f"download/site-{month_tag}/{a.site_prefix}_{cyc}.tar.gz"))
     runs = []
     for r in sorted(out, key=lambda r: r["issued"]):
         d = pd.read_csv(r["path"])
@@ -397,6 +403,7 @@ def main():
     ap.add_argument("--obs", default="")
     ap.add_argument("--tw30", nargs="*", default=[])
     ap.add_argument("--site", nargs="*", default=[], help="archived site-build cycle dirs (stand-in station forecasts + 3d obs)")
+    ap.add_argument("--site-prefix", default="site", help="archive name of --site builds: site or standin")
     ap.add_argument("--fore72", nargs="*", default=[])
     ap.add_argument("--levels", default="")
     ap.add_argument("--meta", default="", help="JSON {ST: {name, navd}} overriding NAMES/NAVD_ABOVE_MLLW")

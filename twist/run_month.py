@@ -16,8 +16,13 @@ repo, with Tidewatch 30-day CSVs filling anything earlier or missing;
 otherwise Tidewatch's own 30-day records alone (aliased gauges then score
 against Tidewatch's republished feed, not an independent record).
 
+--variant standin builds the second TWiST: the same pages for the stations web4 publishes, grading
+the GitHub stand-in forecasts (standin_<cycle>.tar.gz on site-YYYY-MM, built in parallel with web4 by
+DerekLoftis/tidewatch_forecastmodel since 2026-11-29) instead of web4's. Its files carry "_standin":
+twist_<st>_standin.html, twist_standin_all_stations.zip, twist_data_standin_YYYY-MM.tar.gz.
+
 Usage (in GitHub Actions; needs gh and GH_TOKEN):
-  python twist/run_month.py [--month YYYY-MM] [--work /tmp/twist] [--out out]
+  python twist/run_month.py [--month YYYY-MM] [--work /tmp/twist] [--out out] [--variant standin]
 """
 import argparse
 import glob
@@ -55,7 +60,11 @@ def main():
     ap.add_argument("--month", default="")
     ap.add_argument("--work", default="/tmp/twist")
     ap.add_argument("--out", default="out")
+    ap.add_argument("--variant", default="", choices=["", "standin"])
     a = ap.parse_args()
+    sb = a.variant == "standin"
+    prefix = "standin" if sb else "site"  # archived builds graded as "Tidewatch" for site stations
+    tag_data = "twist_data_standin_" if sb else "twist_data_"
     now = datetime.now(timezone.utc)
     month = a.month or (now.replace(day=1) - timedelta(days=1)).strftime("%Y-%m")
     y, m = map(int, month.split("-"))
@@ -110,7 +119,7 @@ def main():
     os.makedirs(os.path.join(W, "site"), exist_ok=True)
     for tag_month in (month, nxt):
         for aid, name in assets(REPO, f"site-{tag_month}"):
-            m2 = re.match(r"site_(.+)\.tar\.gz$", name)
+            m2 = re.match(prefix + r"_(.+)\.tar\.gz$", name)
             if not m2:
                 continue
             if tag_month == nxt and not re.match(rf"{nxt}-0[123]T", m2.group(1)):
@@ -123,6 +132,10 @@ def main():
                             "*_2018_f36_MLLW.csv", "--wildcards", "*_2018_3d_MLLW.csv"],
                            capture_output=True)
             os.remove(tar)
+    if sb:  # stand-in forecasts reconstructed for the cycles before they were archived live
+        # (tidewatch_forecastmodel tools/backfill_standins.py); a live archive of a cycle wins
+        for tar in sorted(glob.glob(os.path.join(HERE, "data_seed", "standin_backfill_*.tar.xz"))):
+            subprocess.run(["tar", "-xJf", tar, "-C", os.path.join(W, "site"), "--skip-old-files"], check=True)
     site_dirs = sorted(glob.glob(os.path.join(W, "site", "*")))
     print(len(site_dirs), "site capture dirs")
 
@@ -155,13 +168,13 @@ def main():
     diag = os.path.join(W, "diag")
     os.makedirs(diag, exist_ok=True)
     seeded = set()
-    for tar in sorted(glob.glob(os.path.join(HERE, "data_seed", "twist_data_*.tar.gz"))):
-        mm = re.match(r"twist_data_(\d{4}-\d{2})\.tar\.gz$", os.path.basename(tar))
+    for tar in sorted(glob.glob(os.path.join(HERE, "data_seed", tag_data + "*.tar.gz"))):
+        mm = re.match(tag_data + r"(\d{4}-\d{2})\.tar\.gz$", os.path.basename(tar))
         if mm and mm.group(1) != month:
             subprocess.run(["tar", "-xzf", tar, "-C", diag], check=True)
             seeded.add(mm.group(1))
     for aid, name in assets(REPO, "twist-data"):
-        mm = re.match(r"twist_data_(\d{4}-\d{2})\.tar\.gz$", name)
+        mm = re.match(tag_data + r"(\d{4}-\d{2})\.tar\.gz$", name)
         if not mm or mm.group(1) == month or mm.group(1) in seeded:
             continue
         tar = os.path.join(W, "tars", name)
@@ -177,6 +190,14 @@ def main():
     print(len(tw30), "30-day capture dirs")
 
     meta = json.load(open(os.path.join(HERE, "stations_meta.json")))
+    if sb:
+        # the stations web4 publishes (graded from web4 in the first TWiST), now graded from the
+        # GitHub stand-ins; GS01/GS02 have no stand-in (GreenStream needs a key)
+        meta = {st: dict(m, site=True) for st, m in meta.items() if not m.get("site") and st not in ("GS01", "GS02")}
+        mp = os.path.join(W, "meta_standin.json")
+        json.dump(meta, open(mp, "w"))
+    else:
+        mp = os.path.join(HERE, "stations_meta.json")
     stations = ",".join(sorted(meta))
     repo_root = os.path.dirname(HERE)
     cmd = [sys.executable, os.path.join(HERE, "build_month.py"), "--month", month,
@@ -186,31 +207,33 @@ def main():
            "--nwps-index", os.path.join(repo_root, "data", "index", "nwps"),
            "--obs", obs_dirs[0] if obs_dirs else os.path.join(W, "none"),
            "--tw30", *tw30,
-           "--site", *site_dirs,
+           "--site", *site_dirs, "--site-prefix", prefix,
            "--levels", os.path.join(HERE, "levels.json"),
-           "--meta", os.path.join(HERE, "stations_meta.json"),
+           "--meta", mp,
            "--assets", os.path.join(W, "assets.txt"),
            "--models", "TW,NWS", "--out", os.path.join(diag, month)]
     subprocess.run(cmd, check=True, cwd=HERE)
 
     # the month's built data, published to release twist-data for later months
-    subprocess.run(["tar", "-czf", os.path.join(out, f"twist_data_{month}.tar.gz"),
+    subprocess.run(["tar", "-czf", os.path.join(out, f"{tag_data}{month}.tar.gz"),
                     "-C", diag, month], check=True)
 
     month_dirs = sorted(d for d in glob.glob(os.path.join(diag, "*"))
                         if os.path.exists(os.path.join(d, "data", "index.json")))
     print("months on the pages:", [os.path.basename(d) for d in month_dirs])
     for st in sorted(meta):
-        page = os.path.join(out, f"twist_{st.lower().replace('-', '_')}.html")
+        page = os.path.join(out, f"twist_{st.lower().replace('-', '_')}{'_standin' if sb else ''}.html")
         subprocess.run([sys.executable, os.path.join(HERE, "make_tidewatch_page.py"),
                         "--station", st, "--months", *month_dirs,
                         "--highcharts", os.path.join(HERE, "highcharts.js"),
                         "--tw-logo", os.path.join(HERE, "branding", "tidewatch_logo.png"),
                         "--vims-logo", os.path.join(HERE, "branding", "vims_logo.png"),
-                        "--out", page], check=True)
-    z = os.path.join(out, "twist_all_stations.zip")
+                        "--variant", a.variant, "--out", page], check=True)
+    z = os.path.join(out, "twist_standin_all_stations.zip" if sb else "twist_all_stations.zip")
     with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
-        for p in sorted(glob.glob(os.path.join(out, "twist_*.html"))):
+        for p in sorted(glob.glob(os.path.join(out, "twist_*_standin.html" if sb else "twist_*.html"))):
+            if not sb and p.endswith("_standin.html"):
+                continue
             zf.write(p, os.path.basename(p))
     print("built", month, "->", out)
 

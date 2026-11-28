@@ -35,7 +35,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir site
-          gh release download twist-pages -R "$GITHUB_REPOSITORY" -D site -p 'twist_*.html' -p 'twist_all_stations.zip'
+          gh release download twist-pages -R "$GITHUB_REPOSITORY" -D site -p 'twist_*.html' -p 'twist_*all_stations.zip'
           ls site | wc -l
 
       - name: Write an index page
@@ -45,13 +45,18 @@ jobs:
             echo '<title>TWiST Diagnostics</title>'
             echo '<body style="font:16px/1.6 system-ui;max-width:720px;margin:2rem auto;padding:0 16px">'
             echo '<h1>TWiST &mdash; Tidewatch Forecast Diagnostics</h1>'
-            echo '<p>One self-contained page per station, rebuilt after each monthly build. <a href="twist_all_stations.zip">Download all stations (zip)</a>.</p><ul>'
+            echo '<p>One self-contained page per station, rebuilt after each monthly build. <a href="twist_all_stations.zip">Download all stations (zip)</a>.</p>'
+            echo '<p>Stations web4 publishes have a second page grading the GitHub stand-in forecast built in parallel with web4 since 29 Nov 2026 (<a href="twist_standin_all_stations.zip">zip</a>), so the two can be compared side by side.</p>'
+            echo '<table><tr><th>Station</th><th>Tidewatch (web4 or GitHub chart)</th><th>GitHub stand-in</th></tr>'
             for f in site/twist_*.html; do
               b=$(basename "$f")
+              case "$b" in *_standin.html) continue;; esac
               st=$(echo "$b" | sed 's/^twist_//; s/\.html$//' | tr 'a-z' 'A-Z' | tr '_' '-')
-              echo "<li><a href=\"$b\">$st</a></li>"
+              sb="${b%.html}_standin.html"
+              [ -f "site/$sb" ] && sl="<a href=\"$sb\">$st stand-in</a>" || sl=""
+              echo "<tr><td>$st</td><td><a href=\"$b\">$st</a></td><td>$sl</td></tr>"
             done
-            echo '</ul></body>'
+            echo '</table></body>'
           } > site/index.html
 
       - uses: actions/configure-pages@v5
