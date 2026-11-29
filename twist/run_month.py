@@ -221,14 +221,17 @@ def main():
     month_dirs = sorted(d for d in glob.glob(os.path.join(diag, "*"))
                         if os.path.exists(os.path.join(d, "data", "index.json")))
     print("months on the pages:", [os.path.basename(d) for d in month_dirs])
+    # new station ids (Derek, 2026-11-29): a renamed station's page also under its new id, showing it
+    renames = json.load(open(os.path.join(HERE, "id_renames.json")))["renames"]
     for st in sorted(meta):
-        page = os.path.join(out, f"twist_{st.lower().replace('-', '_')}{'_standin' if sb else ''}.html")
-        subprocess.run([sys.executable, os.path.join(HERE, "make_tidewatch_page.py"),
-                        "--station", st, "--months", *month_dirs,
-                        "--highcharts", os.path.join(HERE, "highcharts.js"),
-                        "--tw-logo", os.path.join(HERE, "branding", "tidewatch_logo.png"),
-                        "--vims-logo", os.path.join(HERE, "branding", "vims_logo.png"),
-                        "--variant", a.variant, "--out", page], check=True)
+        for label in [st] + ([renames[st]] if st in renames else []):
+            page = os.path.join(out, f"twist_{label.lower().replace('-', '_')}{'_standin' if sb else ''}.html")
+            subprocess.run([sys.executable, os.path.join(HERE, "make_tidewatch_page.py"),
+                            "--station", st, "--label", label, "--months", *month_dirs,
+                            "--highcharts", os.path.join(HERE, "highcharts.js"),
+                            "--tw-logo", os.path.join(HERE, "branding", "tidewatch_logo.png"),
+                            "--vims-logo", os.path.join(HERE, "branding", "vims_logo.png"),
+                            "--variant", a.variant, "--out", page], check=True)
     z = os.path.join(out, "twist_standin_all_stations.zip" if sb else "twist_all_stations.zip")
     with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
         for p in sorted(glob.glob(os.path.join(out, "twist_*_standin.html" if sb else "twist_*.html"))):

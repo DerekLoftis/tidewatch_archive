@@ -495,5 +495,216 @@
   "name": "Chesapeake Bay near Yorktown",
   "navd": 1.53,
   "nws_off": 0.0
+ },
+ "TPLD": {
+  "lid": "",
+  "name": "East River at Town Point Landing",
+  "navd": 1.7,
+  "site": true
+ },
+ "WHLH": {
+  "lid": "",
+  "name": "Winter Harbor Landing at Potato Neck",
+  "navd": 0.86,
+  "site": true
+ },
+ "HHMH": {
+  "lid": "",
+  "name": "Horn Harbor Marina",
+  "navd": 1.26,
+  "site": true
+ },
+ "HRBT": {
+  "lid": "",
+  "name": "Bay Tree Creek at Bay Tree Road",
+  "navd": 1.37,
+  "site": true
+ },
+ "HRCS": {
+  "lid": "",
+  "name": "Chisman Creek at Seaford Road",
+  "navd": 1.39,
+  "site": true
+ },
+ "HRDP": {
+  "lid": "",
+  "name": "Drum Point Creek at Taylor Road",
+  "navd": 1.47,
+  "site": true
+ },
+ "HRBB": {
+  "lid": "",
+  "name": "Elizabeth River at Bainbridge Boulevard",
+  "navd": 2.37,
+  "site": true
+ },
+ "HRBF": {
+  "lid": "",
+  "name": "Elizabeth River at Battlefield Boulevard",
+  "navd": 2.54,
+  "site": true
+ },
+ "HRLY": {
+  "lid": "",
+  "name": "Lyons Creek at Hunts Neck Road",
+  "navd": 1.22,
+  "site": true
+ },
+ "HRNW": {
+  "lid": "",
+  "name": "Northwest Branch Back River at Little Florida Road",
+  "navd": 1.38,
+  "site": true
+ },
+ "HREC": {
+  "lid": "",
+  "name": "Easton Cove at Poquoson Avenue",
+  "navd": 0.62,
+  "site": true
+ },
+ "HRSP": {
+  "lid": "",
+  "name": "Salt Ponds at Old Buckroe Road",
+  "navd": 0.92,
+  "site": true
+ },
+ "HRWC": {
+  "lid": "",
+  "name": "Wallace Creek at Beach Road",
+  "navd": 1.25,
+  "site": true
+ },
+ "HRSW": {
+  "lid": "",
+  "name": "Southwest Branch Back River at Charlton Drive",
+  "navd": 0.98,
+  "site": true
+ },
+ "NPHP": {
+  "lid": "",
+  "name": "James River at Hilton Fishing Pier",
+  "navd": 1.73,
+  "site": true
+ },
+ "NPLC": {
+  "lid": "",
+  "name": "Lucas Creek at Lucas Creek Rd",
+  "navd": 1.66,
+  "site": true
+ },
+ "NPSC": {
+  "lid": "",
+  "name": "Salters Creek at 16th St",
+  "navd": 0.98,
+  "site": true
+ },
+ "NPSK": {
+  "lid": "",
+  "name": "Skiffe's Creek Dam",
+  "navd": 1.16,
+  "site": true
+ },
+ "NPSR": {
+  "lid": "",
+  "name": "Stoney Run at Beechmont Dr",
+  "navd": 1.56,
+  "site": true
+ },
+ "VALI": {
+  "lid": "",
+  "name": "Atlantic Ocean at Little Island Pier",
+  "navd": 2.35,
+  "site": true
+ },
+ "VACL": {
+  "lid": "",
+  "name": "Crystal Lake",
+  "navd": 1.86,
+  "site": true
+ },
+ "VALR": {
+  "lid": "",
+  "name": "Laskin Rd",
+  "navd": 1.45,
+  "site": true
+ },
+ "VACB": {
+  "lid": "",
+  "name": "London Bridge Creek at Cox's Bridge",
+  "navd": 1.44,
+  "site": true
+ },
+ "VALM": {
+  "lid": "",
+  "name": "Long Creek at Lynnhaven Marine",
+  "navd": 1.2,
+  "site": true
+ },
+ "VAPH": {
+  "lid": "",
+  "name": "Pleasure House Creek at Shore Drive",
+  "navd": 1.5,
+  "site": true
+ },
+ "VASP": {
+  "lid": "",
+  "name": "Western Branch Lynnhaven River at Saw Pen Point",
+  "navd": 1.52,
+  "site": true
+ },
+ "VAWC": {
+  "lid": "",
+  "name": "Wolfsnare Creek",
+  "navd": 1.4,
+  "site": true
+ },
+ "LABV": {
+  "lid": "LABV2",
+  "name": "SW Branch Back River at Langley Marina",
+  "navd": 1.51,
+  "site": true,
+  "nws_off": 0.0
+ },
+ "RESV": {
+  "lid": "RESV2",
+  "name": "Jones Creek at Rescue Road",
+  "navd": 1.61,
+  "site": true,
+  "nws_off": 1.61
+ },
+ "RGIV": {
+  "lid": "RGIV2",
+  "name": "Ragged Island Creek at US 17",
+  "navd": 1.09,
+  "site": true,
+  "nws_off": 1.09
+ },
+ "HPKV": {
+  "lid": "HPKV2",
+  "name": "Cameron Run at Huntington",
+  "navd": 1.011,
+  "site": true,
+  "nws_off": 1.011
+ },
+ "BLDM": {
+  "lid": "BLDM2",
+  "name": "Anacostia River at Bladensburg",
+  "navd": 1.437,
+  "site": true,
+  "nws_off": 0.677
+ },
+ "CHVM": {
+  "lid": "CHVM2",
+  "name": "Beaverdam Creek near Cheverly",
+  "navd": 1.33,
+  "site": true,
+  "nws_off": 1.33
+ },
+ "WNMV": {
+  "lid": "WNCV2",
+  "name": "West Neck Creek near Mapleton",
+  "navd": 0.99,
+  "site": true,
+  "nws_off": 0.99
  }
 }

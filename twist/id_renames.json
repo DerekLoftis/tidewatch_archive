@@ -1,0 +1,25 @@
+{
+ "_about": "New station ids (Derek, 2026-11-29): each renamed station's TWiST page is also written under its new id; the archive keeps the old ids.",
+ "renames": {
+  "USFM": "FTMV",
+  "USJT": "JSFV",
+  "USLI": "LHNV",
+  "USPT": "ELZV",
+  "USSF": "NMDV",
+  "USBK": "BKNV",
+  "USBC": "BLYV",
+  "USHR": "HMNV",
+  "USLB": "LONV",
+  "USLR": "LRBV",
+  "USLN": "LTCV",
+  "USNC": "NMCV",
+  "USTC": "THAV",
+  "USWN": "WNMV",
+  "USSB": "NCSV",
+  "USMB": "BCMV",
+  "USBM": "BMCV",
+  "USPA": "EREV",
+  "GS01": "CRAM",
+  "GS02": "PRLL"
+ }
+}
