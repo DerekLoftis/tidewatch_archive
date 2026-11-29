@@ -3,34 +3,34 @@
     "counts": {
       "ok": 51
     },
-    "cycle": "2026-11-29T00Z",
+    "cycle": "2026-11-29T06Z",
     "result": "ok",
-    "started_utc": "2026-11-29T00:08:02+00:00"
+    "started_utc": "2026-11-29T06:07:32+00:00"
   },
   "models": {
     "counts": {
       "ok": 1
     },
-    "cycle": "2026-11-29T00Z",
+    "cycle": "2026-11-29T06Z",
     "result": "ok",
-    "started_utc": "2026-11-29T00:08:50+00:00"
+    "started_utc": "2026-11-29T06:08:10+00:00"
   },
   "nwps": {
     "counts": {
       "ok": 49,
       "skipped": 99
     },
-    "cycle": "2026-11-29T00Z",
+    "cycle": "2026-11-29T06Z",
     "result": "ok",
-    "started_utc": "2026-11-29T00:08:05+00:00"
+    "started_utc": "2026-11-29T06:07:33+00:00"
   },
   "nws-cfw": {
     "counts": {
       "ok": 2
     },
-    "cycle": "2026-11-29T00Z",
+    "cycle": "2026-11-29T06Z",
     "result": "ok",
-    "started_utc": "2026-11-29T00:08:49+00:00"
+    "started_utc": "2026-11-29T06:08:10+00:00"
   },
   "tidewatch:30d": {
     "counts": {
@@ -52,17 +52,17 @@
     "counts": {
       "ok": 70
     },
-    "cycle": "2026-11-28T18Z",
+    "cycle": "2026-11-29T06Z",
     "result": "ok",
-    "started_utc": "2026-11-28T18:07:49+00:00"
+    "started_utc": "2026-11-29T06:07:31+00:00"
   },
   "tidewatch:f36": {
     "counts": {
       "ok": 105,
       "suspect": 70
     },
-    "cycle": "2026-11-29T00Z",
+    "cycle": "2026-11-29T06Z",
     "result": "ok",
-    "started_utc": "2026-11-29T00:07:35+00:00"
+    "started_utc": "2026-11-29T06:07:24+00:00"
   }
 }
