@@ -33,6 +33,7 @@ def main():
     ap.add_argument("--vims-logo", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--body-only", action="store_true", help="omit the doctype/html wrapper (for an Artifact)")
+    ap.add_argument("--label", help="the id the page shows (a station's new id; default --station)")
     ap.add_argument("--variant", default="", help="'standin': the page grades the GitHub stand-in forecasts")
     a = ap.parse_args()
 
@@ -45,14 +46,15 @@ def main():
         st = json.load(open(sf))
         months[idx["month"]] = {"built_utc": idx["built_utc"], "station": st,
                                 "coverage": (idx.get("coverage") or {}).get(a.station)}
-    data = json.dumps({"station": a.station, "months": months}, separators=(",", ":"))
+    label = a.label or a.station
+    data = json.dumps({"station": label, "months": months}, separators=(",", ":"))
 
     body = open(os.path.join(HERE, "tidewatch_page_body.html")).read()
     if a.variant == "standin":  # same page, grading the GitHub stand-in instead of web4's Tidewatch
         body = (body.replace('TW:{name:"TideWatch f36"', 'TW:{name:"TideWatch f36 (GitHub stand-in)"')
                     .replace("<h1>Forecast Diagnostics</h1>", "<h1>Forecast Diagnostics: GitHub stand-in</h1>")
                     .replace("stale = Tidewatch published nothing new", "stale = no stand-in build in that 6-hour cycle"))
-    title = f"TWiST {a.station} Diagnostics" + (" (GitHub stand-in)" if a.variant == "standin" else "")
+    title = f"TWiST {label} Diagnostics" + (" (GitHub stand-in)" if a.variant == "standin" else "")
     body = (body.replace("__TITLE__", title)
                 .replace("__TW_LOGO__", data_uri(a.tw_logo))
                 .replace("__VIMS_LOGO__", data_uri(a.vims_logo))
