@@ -1,4 +1,5 @@
-"""Run the monthly TWiST build inside the tidewatch_archive repo.
+"""Run the monthly TIDE build (Tidewatch Interactive Diagnostics Explorer,
+formerly TWiST) inside the tidewatch_archive repo.
 
 Downloads the month's archived captures from this repo's own releases
 (archive-YYYY-MM and project-runs-YYYY-MM run tarballs, plus the first days
@@ -6,9 +7,10 @@ of the next month for the 30-day observation capture and late-month NWPS
 issuances), extracts the Tidewatch f36 CSVs, 30-day observation CSVs and
 NWPS stageflow files, builds the month's data with build_month.py, pulls
 every previously built month from release twist-data, and writes one
-self-contained twist_<station>.html per station holding all months (the
+self-contained tide_<station>.html per station holding all months (the
 month dropdown opens on the newest), plus a zip and this month's
-twist_data_<month>.tar.gz for release twist-data.
+twist_data_<month>.tar.gz for release twist-data (the data tarball and
+release names keep the old twist prefix so seeds and past months line up).
 
 Observations: the gauge records from the StormSense observation archive
 (obs_*.tar.xz on DerekLoftis/StormSense-archive) when GH_TOKEN can read that
@@ -16,10 +18,10 @@ repo, with Tidewatch 30-day CSVs filling anything earlier or missing;
 otherwise Tidewatch's own 30-day records alone (aliased gauges then score
 against Tidewatch's republished feed, not an independent record).
 
---variant standin builds the second TWiST: the same pages for the stations web4 publishes, grading
+--variant standin builds the second TIDE: the same pages for the stations web4 publishes, grading
 the GitHub stand-in forecasts (standin_<cycle>.tar.gz on site-YYYY-MM, built in parallel with web4 by
 DerekLoftis/tidewatch_forecastmodel since 2026-11-29) instead of web4's. Its files carry "_standin":
-twist_<st>_standin.html, twist_standin_all_stations.zip, twist_data_standin_YYYY-MM.tar.gz.
+tide_<st>_standin.html, tide_standin_all_stations.zip, twist_data_standin_YYYY-MM.tar.gz.
 
 Usage (in GitHub Actions; needs gh and GH_TOKEN):
   python twist/run_month.py [--month YYYY-MM] [--work /tmp/twist] [--out out] [--variant standin]
@@ -191,7 +193,7 @@ def main():
 
     meta = json.load(open(os.path.join(HERE, "stations_meta.json")))
     if sb:
-        # the stations web4 publishes (graded from web4 in the first TWiST), now graded from the
+        # the stations web4 publishes (graded from web4 in the first TIDE), now graded from the
         # GitHub stand-ins; GS01/GS02 have no stand-in (GreenStream needs a key)
         meta = {st: dict(m, site=True) for st, m in meta.items() if not m.get("site") and st not in ("GS01", "GS02")}
         mp = os.path.join(W, "meta_standin.json")
@@ -225,16 +227,16 @@ def main():
     renames = json.load(open(os.path.join(HERE, "id_renames.json")))["renames"]
     for st in sorted(meta):
         for label in [st] + ([renames[st]] if st in renames else []):
-            page = os.path.join(out, f"twist_{label.lower().replace('-', '_')}{'_standin' if sb else ''}.html")
+            page = os.path.join(out, f"tide_{label.lower().replace('-', '_')}{'_standin' if sb else ''}.html")
             subprocess.run([sys.executable, os.path.join(HERE, "make_tidewatch_page.py"),
                             "--station", st, "--label", label, "--months", *month_dirs,
                             "--highcharts", os.path.join(HERE, "highcharts.js"),
                             "--tw-logo", os.path.join(HERE, "branding", "tidewatch_logo.png"),
                             "--vims-logo", os.path.join(HERE, "branding", "vims_logo.png"),
                             "--variant", a.variant, "--out", page], check=True)
-    z = os.path.join(out, "twist_standin_all_stations.zip" if sb else "twist_all_stations.zip")
+    z = os.path.join(out, "tide_standin_all_stations.zip" if sb else "tide_all_stations.zip")
     with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
-        for p in sorted(glob.glob(os.path.join(out, "twist_*_standin.html" if sb else "twist_*.html"))):
+        for p in sorted(glob.glob(os.path.join(out, "tide_*_standin.html" if sb else "tide_*.html"))):
             if not sb and p.endswith("_standin.html"):
                 continue
             zf.write(p, os.path.basename(p))
