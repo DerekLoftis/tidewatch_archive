@@ -1,15 +1,17 @@
-# Publishes the TWiST diagnostics pages (release twist-pages) to this repo's
+# Publishes the TIDE diagnostics pages (release twist-pages) to this repo's
 # GitHub Pages site, so VIMS webpages can embed them in an iframe: the release
 # download links are served as attachments and will not render in a frame.
-# Runs after every "TWiST monthly diagnostics" build and on manual dispatch,
-# so https://derekloftis.github.io/tidewatch_archive/twist_<station>.html is a
-# stable URL that each monthly build refreshes in place.
-name: TWiST pages site
+# Runs after every "TIDE monthly diagnostics" build and on manual dispatch,
+# so https://derekloftis.github.io/tidewatch_archive/tide_<station>.html is a
+# stable URL that each monthly build refreshes in place. The old
+# twist_<station>.html URLs stay live as redirects (query string preserved),
+# so iframes embedded before the 2026-11 rename keep working.
+name: TIDE pages site
 
 on:
   workflow_dispatch:
   workflow_run:
-    workflows: ["TWiST monthly diagnostics"]
+    workflows: ["TIDE monthly diagnostics"]
     types: [completed]
 
 permissions:
@@ -35,23 +37,54 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir site
-          gh release download twist-pages -R "$GITHUB_REPOSITORY" -D site -p 'twist_*.html' -p 'twist_*all_stations.zip'
+          gh release download twist-pages -R "$GITHUB_REPOSITORY" -D site \
+            -p 'tide_*.html' -p 'tide_*all_stations.zip' || true
+          # pre-rename assets, until a monthly build has replaced them
+          gh release download twist-pages -R "$GITHUB_REPOSITORY" -D site \
+            -p 'twist_*.html' -p 'twist_*all_stations.zip' || true
+          [ "$(ls site | wc -l)" -gt 0 ]
           ls site | wc -l
+
+      - name: Rename pre-rename files and write twist_ redirects
+        run: |
+          # any twist_* file without a tide_* replacement becomes the tide_* file
+          for f in site/twist_*; do
+            [ -e "$f" ] || continue
+            t="site/tide_${f#site/twist_}"
+            if [ -f "$t" ]; then rm "$f"; else mv "$f" "$t"; fi
+          done
+          # old page URLs keep working: twist_<st>.html redirects to tide_<st>.html
+          for f in site/tide_*.html; do
+            b=$(basename "$f")
+            old="twist_${b#tide_}"
+            {
+              echo '<!doctype html><meta charset="utf-8">'
+              echo "<title>Moved: $b</title>"
+              echo "<script>location.replace('$b'+location.search+location.hash)</script>"
+              echo "<meta http-equiv=\"refresh\" content=\"1; url=$b\">"
+              echo "<p>This page is now <a href=\"$b\">$b</a>.</p>"
+            } > "site/$old"
+          done
+          # old zip URLs keep working as copies
+          for z in site/tide_*all_stations.zip; do
+            [ -e "$z" ] || continue
+            cp "$z" "site/twist_$(basename "${z#site/tide_}")"
+          done
 
       - name: Write an index page
         run: |
           {
             echo '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-            echo '<title>TWiST Diagnostics</title>'
+            echo '<title>Tidewatch TIDE</title>'
             echo '<body style="font:16px/1.6 system-ui;max-width:720px;margin:2rem auto;padding:0 16px">'
-            echo '<h1>TWiST &mdash; Tidewatch Forecast Diagnostics</h1>'
-            echo '<p>One self-contained page per station, rebuilt after each monthly build. <a href="twist_all_stations.zip">Download all stations (zip)</a>.</p>'
-            echo '<p>Stations web4 publishes have a second page grading the GitHub stand-in forecast built in parallel with web4 since 29 Nov 2026 (<a href="twist_standin_all_stations.zip">zip</a>), so the two can be compared side by side.</p>'
+            echo '<h1>TIDE &mdash; Tidewatch Interactive Diagnostics Explorer</h1>'
+            echo '<p>One self-contained page per station, rebuilt after each monthly build. <a href="tide_all_stations.zip">Download all stations (zip)</a>.</p>'
+            echo '<p>Stations web4 publishes have a second page grading the GitHub stand-in forecast built in parallel with web4 since 29 Nov 2026 (<a href="tide_standin_all_stations.zip">zip</a>), so the two can be compared side by side.</p>'
             echo '<table><tr><th>Station</th><th>Tidewatch (web4 or GitHub chart)</th><th>GitHub stand-in</th></tr>'
-            for f in site/twist_*.html; do
+            for f in site/tide_*.html; do
               b=$(basename "$f")
               case "$b" in *_standin.html) continue;; esac
-              st=$(echo "$b" | sed 's/^twist_//; s/\.html$//' | tr 'a-z' 'A-Z' | tr '_' '-')
+              st=$(echo "$b" | sed 's/^tide_//; s/\.html$//' | tr 'a-z' 'A-Z' | tr '_' '-')
               sb="${b%.html}_standin.html"
               [ -f "site/$sb" ] && sl="<a href=\"$sb\">$st stand-in</a>" || sl=""
               echo "<tr><td>$st</td><td><a href=\"$b\">$st</a></td><td>$sl</td></tr>"

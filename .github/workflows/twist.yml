@@ -1,9 +1,12 @@
-# TWiST: monthly Tidewatch forecast diagnostics pages (one self-contained
-# twist_<station>.html per station), built from this repo's own archived
+# TIDE (Tidewatch Interactive Diagnostics Explorer, formerly TWiST): monthly
+# Tidewatch forecast diagnostics pages (one self-contained tide_<station>.html
+# per station), built from this repo's own archived
 # captures. Pages accumulate: each run rebuilds every station's page with all
 # previously built months plus the new one (the month dropdown opens on the
 # newest), and uploads them to the one stable release "twist-pages", so links
-# such as .../releases/download/twist-pages/twist_swpt.html never change.
+# such as .../releases/download/twist-pages/tide_swpt.html never change (the
+# release and data tarballs keep the old twist prefix so past months line up;
+# the Pages site keeps twist_<st>.html working as redirects to tide_<st>.html).
 # Each month's built data is kept as twist_data_YYYY-MM.tar.gz on release
 # "twist-data", which is what later runs accumulate from.
 #
@@ -18,7 +21,7 @@
 # TWIST_OBS_TOKEN (a fine-grained PAT with Contents read on
 # DerekLoftis/StormSense-archive) is set; otherwise Tidewatch's own 30-day
 # records, which for the aliased gauges are not an independent record.
-name: TWiST monthly diagnostics
+name: TIDE monthly diagnostics
 
 on:
   schedule:
@@ -75,9 +78,9 @@ jobs:
           GH_TOKEN: ${{ secrets.TWIST_OBS_TOKEN || github.token }}
         run: python twist/run_month.py --month "${{ steps.skip.outputs.month }}" --work /tmp/twist --out out
 
-      # The second TWiST: the same stations graded from the GitHub stand-ins built in parallel with
-      # web4 (standin_<cycle>.tar.gz on site-YYYY-MM, from 2026-11-29); twist_<st>_standin.html
-      - name: Build the stand-in TWiST
+      # The second TIDE: the same stations graded from the GitHub stand-ins built in parallel with
+      # web4 (standin_<cycle>.tar.gz on site-YYYY-MM, from 2026-11-29); tide_<st>_standin.html
+      - name: Build the stand-in TIDE
         if: steps.skip.outputs.done != 'true'
         continue-on-error: true
         env:
@@ -92,13 +95,21 @@ jobs:
         run: |
           gh release view twist-data -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
             gh release create twist-data -R "$GITHUB_REPOSITORY" \
-              --title "TWiST month data" \
-              --notes "Built month data for the TWiST diagnostics pages, one twist_data_YYYY-MM.tar.gz per month. Each monthly run downloads these to rebuild every station's page with all months."
+              --title "TIDE month data" \
+              --notes "Built month data for the TIDE diagnostics pages, one twist_data_YYYY-MM.tar.gz per month. Each monthly run downloads these to rebuild every station's page with all months."
           gh release upload twist-data -R "$GITHUB_REPOSITORY" --clobber "out/twist_data_$MONTH.tar.gz"
           [ -f "out/twist_data_standin_$MONTH.tar.gz" ] && \
             gh release upload twist-data -R "$GITHUB_REPOSITORY" --clobber "out/twist_data_standin_$MONTH.tar.gz" || true
           gh release view twist-pages -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
             gh release create twist-pages -R "$GITHUB_REPOSITORY" \
-              --title "TWiST diagnostics pages" \
-              --notes "Tidewatch forecast diagnostics pages (TWiST): one self-contained twist_<station>.html per station with every archived month, plus a zip of all stations. Rebuilt monthly in place, so these download links are stable. Open a page in any browser; no network needed."
-          gh release upload twist-pages -R "$GITHUB_REPOSITORY" --clobber out/twist_*.html out/twist_*all_stations.zip
+              --title "TIDE diagnostics pages" \
+              --notes "Tidewatch Interactive Diagnostics Explorer (TIDE) pages: one self-contained tide_<station>.html per station with every archived month, plus a zip of all stations. Rebuilt monthly in place, so these download links are stable. Open a page in any browser; no network needed."
+          gh release upload twist-pages -R "$GITHUB_REPOSITORY" --clobber out/tide_*.html out/tide_*all_stations.zip
+          # retire the old twist_* page assets once their tide_* replacements are up
+          gh release edit twist-pages -R "$GITHUB_REPOSITORY" --title "TIDE diagnostics pages" \
+            --notes "Tidewatch Interactive Diagnostics Explorer (TIDE, formerly TWiST): one self-contained tide_<station>.html per station with every archived month, plus a zip of all stations. Rebuilt monthly in place, so these download links are stable. Open a page in any browser; no network needed."
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/twist-pages" \
+            --jq '.assets[] | select(.name | startswith("twist_")) | .id' | \
+          while read -r aid; do
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$aid"
+          done
