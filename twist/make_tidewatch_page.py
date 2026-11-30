@@ -52,12 +52,14 @@ def main():
     body = open(os.path.join(HERE, "tidewatch_page_body.html")).read()
     if a.variant == "standin":  # same page, grading the GitHub stand-in instead of web4's Tidewatch
         body = (body.replace('TW:{name:"TideWatch f36"', 'TW:{name:"TideWatch f36 (GitHub stand-in)"')
-                    .replace("<h1>Forecast Diagnostics</h1>", "<h1>Forecast Diagnostics: GitHub stand-in</h1>")
                     .replace("stale = Tidewatch published nothing new", "stale = no stand-in build in that 6-hour cycle"))
-    # Tidewatch TIDE (Derek + Dave, 2026-11-29; formerly TWiST)
+    # Tidewatch TIDE (Derek + Dave, 2026-11-29; formerly TWiST); heading carries the station id too
     title = f"{label} Tidewatch Interactive Diagnostics Explorer" + (
         " (GitHub stand-in)" if a.variant == "standin" else "")
-    body = (body.replace("__TITLE__", title)
+    h1 = f"{label} Tidewatch Interactive Diagnostics Explorer" + (
+        ": GitHub stand-in" if a.variant == "standin" else "")
+    body = (body.replace("<h1>Forecast Diagnostics</h1>", f"<h1>{h1}</h1>")
+                .replace("__TITLE__", title)
                 .replace("__TW_LOGO__", data_uri(a.tw_logo))
                 .replace("__VIMS_LOGO__", data_uri(a.vims_logo))
                 .replace("__HIGHCHARTS__", open(a.highcharts).read())
