@@ -1,0 +1,2 @@
+cycle,fetched_utc,job,file,url,http_status,bytes,sha256,last_modified,status,note,station,datum,first_time,last_time
+2026-12-01T00Z,2026-12-01T12:08:04+00:00,models:nwm-medium-coastal,models/nwm-medium-coastal/2026/12/2026-12-01T00Z/nwm.t00z.medium_range_coastal.total_water.atlgulf.shef.gz,https://noaa-nwm-pds.s3.amazonaws.com/nwm.20261201/medium_range_coastal_atlgulf_mem1/nwm.t00z.medium_range_coastal.total_water.atlgulf.shef,200,757156,8c4927f534be340d928d286f4a037c8114a6d9ac56298d653d069f90c00ad174,2026-12-01T07:49:10+00:00,ok,,,,,
