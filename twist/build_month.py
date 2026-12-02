@@ -108,6 +108,8 @@ def nwps_obs(lid, captures):
             if v is None or v <= -99:  # NWPS sentinels: -999, -9999
                 continue
             rows[T(p["validTime"])] = float(v)
+    if not rows:  # empty Series would get a tz-naive index
+        return pd.Series(dtype=float, index=pd.DatetimeIndex([], tz=UTC))
     s = pd.Series(rows).sort_index()
     s.index = pd.DatetimeIndex(s.index)
     return nws_to_mllw(lid, s)
