@@ -18,11 +18,11 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 GROUP_TITLES = {
-    "NOAA": "NOAA sensors",
-    "USGS": "USGS sensors",
-    "VDEM": "VDEM sensors",
-    "StormSense": "StormSense sensors (HRPDC, Virginia Beach, Newport News, VIMS, and others)",
-    "Legacy": "Legacy web4 feeds (aliased gauges)",
+    "NOAA": "NOAA Tide Gauges",
+    "USGS": "USGS Tide Gauges",
+    "VDEM": "VDEM Water Level Sensors",
+    "StormSense": "StormSense Sensors (HRPDC, Newport News, Virginia Beach, VIMS, and Others)",
+    "Legacy": "Legacy Web4 Feeds (Aliased Gauges)",
 }
 
 
@@ -37,6 +37,9 @@ def main():
     out.append('<!doctype html><meta charset="utf-8">'
                '<meta name="viewport" content="width=device-width, initial-scale=1">')
     out.append('<title>Tidewatch TIDE</title>')
+    out.append('<style>table.idx{border-collapse:collapse}'
+               'table.idx td,table.idx th{border:1px solid #e2e2e2;padding:3px 10px}'
+               'table.idx td.g{border:none;padding-top:16px}</style>')
     out.append('<body style="font:16px/1.6 system-ui;max-width:860px;margin:2rem auto;padding:0 16px">')
     out.append('<h1>TIDE &mdash; Tidewatch Interactive Diagnostics Explorer</h1>')
     out.append('<p>One self-contained page per station, rebuilt after each monthly build. '
@@ -46,7 +49,7 @@ def main():
                '(<a href="tide_standin_all_stations.zip">zip</a>), so the two can be compared '
                'side by side. A station listed only in the stand-in column has no web4 '
                'Tidewatch forecast yet; its column fills in when web4 adds it.</p>')
-    out.append('<table style="border-collapse:collapse">')
+    out.append('<table class="idx">')
     out.append('<tr><th style="text-align:right">#</th><th style="text-align:right">#</th>'
                '<th style="text-align:left">Station</th><th style="text-align:left">Name</th>'
                '<th style="text-align:left">Tidewatch (web4)</th>'
@@ -64,11 +67,13 @@ def main():
             group = r["group"]
             gnum = 0
             title = html.escape(GROUP_TITLES.get(group, group))
-            out.append(f'<tr><td colspan="6" style="padding-top:14px"><strong>{title}</strong></td></tr>')
+            out.append(f'<tr><td colspan="6" class="g"><strong>{title}</strong></td></tr>')
         total += 1
         gnum += 1
         sid = html.escape(r["id"])
         name = html.escape(r["name"])
+        if r.get("owner"):
+            name = f'({html.escape(r["owner"])}) {name}'
         if r["kind"] == "web4":
             tw = f'<a href="{page}">{sid}</a>'
             si = (f'<a href="{standin}">{sid} stand-in</a>'

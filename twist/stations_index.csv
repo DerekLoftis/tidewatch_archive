@@ -1,114 +1,114 @@
-group,id,page,kind,name
-NOAA,SWPT,swpt,web4,Sewells Point
-NOAA,YRCG,yrcg,web4,Yorktown
-NOAA,WMPT,wmpt,web4,Windmill Point
-NOAA,LEWI,lewi,web4,Lewisetta
-NOAA,BISH,bish,web4,Bishops Head
-NOAA,DAHL,dahl,web4,Dahlgren
-NOAA,WADC,wadc,web4,Washington DC
-NOAA,KIPT,kipt,web4,Kiptopeke
-NOAA,WACH,wach,web4,Wachapreague
-NOAA,CBBT,cbbt,site,Chesapeake Bay Bridge Tunnel
-NOAA,MNPT,mnpt,site,Money Point
-NOAA,SLIM,slim,site,Solomons Island
-USGS,USLN,usln,web4,Little Neck Creek
-USGS,USLN-X,usln_x,site,Little Neck Creek (FloodVISION-AI webcam)
-USGS,USJT,usjt,web4,Jamestown
-USGS,USBK,usbk,web4,Brick Kiln Creek
-USGS,USNC,usnc,web4,Newmarket Creek
-USGS,USHR,ushr,web4,Hampton River
-USGS,USFM,usfm,web4,Fort Monroe
-USGS,USSF,ussf,web4,Nansemond River
-USGS,USPT,uspt,web4,Elizabeth River WB
-USGS,USTC,ustc,web4,Thalia Creek
-USGS,USLB,uslb,web4,London Bridge Creek
-USGS,USLR,uslr,web4,Lake Rudee
-USGS,USPA,uspa,web4,Princess Anne Bridge
-USGS,USMB,usmb,web4,Mapleton Bridge
-USGS,USWN,wnmv,site,West Neck Creek
-USGS,USBC,usbc,web4,Bailey Creek
-USGS,USBM,usbm,web4,Bells Mill Creek
-USGS,USSB,ussb,web4,Nassawadox Creek
-USGS,GTND,gtnd,site,Georgetown
-USGS,AXTV,axtv,site,Alexandria
-USGS,CRSM,crsm,site,Crisfield
-USGS,EZMV,ezmv,site,Elizabeth River EB
-USGS,BPAD,bpad,site,Buzzard Point
-USGS,IHDM,ihdm,site,Indian Head
-USGS,LENM,lenm,site,McIntosh Run
-USGS,RICV,ricv,site,Richmond Locks
-USGS,ALEV,alev,site,Four Mile Run
-USGS,USLI,usli,site,Lynnhaven River near Lynnhaven Inlet
-USGS,NSWV,nswv,site,Nassawadox Creek near Bayford
-USGS,RAPV,rapv,site,Rappahannock River at Tappahannock
-USGS,LABV,labv,site,SW Branch Back River at Langley Marina
-USGS,HPKV,hpkv,site,Cameron Run at Huntington
-USGS,CHVM,chvm,site,Beaverdam Creek near Cheverly
-VDEM,SAXV,saxv,site,Starling Creek
-VDEM,CHIV,chiv,site,Chincoteague Channel
-VDEM,PRTV,prtv,site,Tangier Island
-VDEM,WCKV,wckv,site,Wharf Creek
-VDEM,WRVV,wrvv,site,Ware River
-VDEM,WSPV,wspv,site,West Point
-VDEM,JPHV,jphv,site,Jordan Point
-VDEM,SMSV,smsv,site,Pagan River
-VDEM,JLMV,jlmv,site,Leeward Marina
-VDEM,NRSV,nrsv,site,Nansemond River (Sleepy Hole Park)
-VDEM,LCEV,lcev,site,East Beach Marina
-VDEM,ELGV,elgv,site,Grandy Village
-VDEM,ARPV,arpv,site,Appomattox River
-VDEM,KMNV,kmnv,site,Knitting Mill Creek
-VDEM,ONAV,onav,site,Onancock Creek
-VDEM,PCCV,pccv,site,Scuffeltown Creek
-VDEM,SLRV,slrv,site,Salters Creek
-VDEM,WRDV,wrdv,site,"Warwick River, Denbigh"
-VDEM,WRSV,wrsv,site,"Warwick River, Shellaberger"
-VDEM,FEDV,fedv,site,Fredericksburg
-StormSense,SGSM,sgsm,site,St. George Creek at Straits Point
-StormSense,CCHV,cchv,site,Atlantic Coast near Anheuser Busch Coastal Research Center
-StormSense,LSPV,lspv,site,Potomac River at Leesylvania State Park
-StormSense,DPCV,dpcv,site,Deep Creek at Deep Creek Lock Park
-StormSense,BBIV,bbiv,site,Long Creek Canal at Canal Road
-StormSense,HPPV,hppv,site,Elizabeth River at Hunts Pointe Park
-StormSense,RDIV,rdiv,site,Atlantic Coast near Rudee Inlet
-StormSense,GS01,gs01,web4,Chickahominy River at Mamanahunt
-StormSense,GS02,gs02,web4,Pamunkey River at Lay Landing Rd
-StormSense,CNRC,cnrc,site,Crows Nest Research Center
-StormSense,BRDH,brdh,site,Back River Dandy Haven
-StormSense,VIMS,vims,site,Virginia Institute of Marine Science at Gloucester Point
-StormSense,TPLD,tpld,site,Town Point Landing
-StormSense,WHLH,whlh,site,Winter Harbor Landing
-StormSense,RPLP,rplp,site,Roane Point Landing
-StormSense,HHMH,hhmh,site,Horn Harbor Marina
-StormSense,HRBT,hrbt,site,Bay Tree Creek at Bay Tree Road
-StormSense,HRCS,hrcs,site,Chisman Creek at Seaford Road
-StormSense,HRDP,hrdp,site,Drum Point Creek at Taylor Road
-StormSense,HRBB,hrbb,site,Elizabeth River at Bainbridge Boulevard
-StormSense,HRBF,hrbf,site,Elizabeth River at Battlefield Boulevard
-StormSense,HRLY,hrly,site,Lyons Creek at Hunts Neck Road
-StormSense,HRNW,hrnw,site,Northwest Branch Back River at Little Florida Road
-StormSense,HREC,hrec,site,Easton Cove at Poquoson Avenue
-StormSense,HRSP,hrsp,site,Salt Ponds at Old Buckroe Road
-StormSense,HRWC,hrwc,site,Wallace Creek at Beach Road
-StormSense,HRSW,hrsw,site,Southwest Branch Back River at Charlton Drive
-StormSense,NPHP,nphp,site,James River at Hilton Fishing Pier
-StormSense,NPLC,nplc,site,Lucas Creek at Lucas Creek Rd
-StormSense,NPSC,npsc,site,Salters Creek at 16th St
-StormSense,NPSK,npsk,site,Skiffe's Creek Dam
-StormSense,NPSR,npsr,site,Stoney Run at Beechmont Dr
-StormSense,VALI,vali,site,Atlantic Ocean at Little Island Pier
-StormSense,VACL,vacl,site,Crystal Lake
-StormSense,VALR,valr,site,Laskin Rd
-StormSense,VACB,vacb,site,London Bridge Creek at Cox's Bridge
-StormSense,VALM,valm,site,Long Creek at Lynnhaven Marine
-StormSense,VAPH,vaph,site,Pleasure House Creek at Shore Drive
-StormSense,VASP,vasp,site,Western Branch Lynnhaven River at Saw Pen Point
-StormSense,VAWC,vawc,site,Wolfsnare Creek
-StormSense,RESV,resv,site,Jones Creek at Rescue Road
-StormSense,RGIV,rgiv,site,Ragged Island Creek at US 17
-StormSense,BLDM,bldm,site,Anacostia River at Bladensburg
-Legacy,USAR,usar,web4,"Little Annemessex at Crisfield, MD"
-Legacy,USBB,usbb,web4,"Dawley Corners, Beggars Bridge Creek, Virginia Beach"
-Legacy,USCB,uscb,web4,"Chincoteague Bay Inlet at Chincoteague, VA"
-Legacy,USNR,usnr,web4,"Nansemond River at Rte 460 at Suffolk, VA"
-Legacy,USSC,ussc,web4,"Starling Creek at Port of Saxis at Saxis, VA"
+group,id,page,kind,name,owner
+NOAA,SWPT,swpt,web4,Sewells Point,
+NOAA,YRCG,yrcg,web4,Yorktown,
+NOAA,WMPT,wmpt,web4,Windmill Point,
+NOAA,LEWI,lewi,web4,Lewisetta,
+NOAA,BISH,bish,web4,Bishops Head,
+NOAA,DAHL,dahl,web4,Dahlgren,
+NOAA,WADC,wadc,web4,Washington DC,
+NOAA,KIPT,kipt,web4,Kiptopeke,
+NOAA,WACH,wach,web4,Wachapreague,
+NOAA,CBBT,cbbt,site,Chesapeake Bay Bridge Tunnel,
+NOAA,MNPT,mnpt,site,Money Point,
+NOAA,SLIM,slim,site,Solomons Island,
+USGS,USLN,usln,web4,Little Neck Creek,
+USGS,USLN-X,usln_x,site,Little Neck Creek (FloodVISION-AI webcam),
+USGS,USJT,usjt,web4,Jamestown,
+USGS,USBK,usbk,web4,Brick Kiln Creek,
+USGS,USNC,usnc,web4,Newmarket Creek,
+USGS,USHR,ushr,web4,Hampton River,
+USGS,USFM,usfm,web4,Fort Monroe,
+USGS,USSF,ussf,web4,Nansemond River,
+USGS,USPT,uspt,web4,Elizabeth River WB,
+USGS,USTC,ustc,web4,Thalia Creek,
+USGS,USLB,uslb,web4,London Bridge Creek,
+USGS,USLR,uslr,web4,Lake Rudee,
+USGS,USPA,uspa,web4,Princess Anne Bridge,
+USGS,USMB,usmb,web4,Mapleton Bridge,
+USGS,USWN,wnmv,site,West Neck Creek,
+USGS,USBC,usbc,web4,Bailey Creek,
+USGS,USBM,usbm,web4,Bells Mill Creek,
+USGS,USSB,ussb,web4,Nassawadox Creek,
+USGS,GTND,gtnd,site,Georgetown,
+USGS,AXTV,axtv,site,Alexandria,
+USGS,CRSM,crsm,site,Crisfield,
+USGS,EZMV,ezmv,site,Elizabeth River EB,
+USGS,BPAD,bpad,site,Buzzard Point,
+USGS,IHDM,ihdm,site,Indian Head,
+USGS,LENM,lenm,site,McIntosh Run,
+USGS,RICV,ricv,site,Richmond Locks,
+USGS,ALEV,alev,site,Four Mile Run,
+USGS,USLI,usli,site,Lynnhaven River near Lynnhaven Inlet,
+USGS,NSWV,nswv,site,Nassawadox Creek near Bayford,
+USGS,RAPV,rapv,site,Rappahannock River at Tappahannock,
+USGS,LABV,labv,site,SW Branch Back River at Langley Marina,
+USGS,HPKV,hpkv,site,Cameron Run at Huntington,
+USGS,CHVM,chvm,site,Beaverdam Creek near Cheverly,
+VDEM,SAXV,saxv,site,Starling Creek,
+VDEM,CHIV,chiv,site,Chincoteague Channel,
+VDEM,PRTV,prtv,site,Tangier Island,
+VDEM,WCKV,wckv,site,Wharf Creek,
+VDEM,WRVV,wrvv,site,Ware River,
+VDEM,WSPV,wspv,site,West Point,
+VDEM,JPHV,jphv,site,Jordan Point,
+VDEM,SMSV,smsv,site,Pagan River,
+VDEM,JLMV,jlmv,site,Leeward Marina,
+VDEM,NRSV,nrsv,site,Nansemond River (Sleepy Hole Park),
+VDEM,LCEV,lcev,site,East Beach Marina,
+VDEM,ELGV,elgv,site,Grandy Village,
+VDEM,ARPV,arpv,site,Appomattox River,
+VDEM,KMNV,kmnv,site,Knitting Mill Creek,
+VDEM,ONAV,onav,site,Onancock Creek,
+VDEM,PCCV,pccv,site,Scuffeltown Creek,
+VDEM,SLRV,slrv,site,Salters Creek,
+VDEM,WRDV,wrdv,site,"Warwick River, Denbigh",
+VDEM,WRSV,wrsv,site,"Warwick River, Shellaberger",
+VDEM,FEDV,fedv,site,Fredericksburg,
+StormSense,SGSM,sgsm,site,St. George Creek at Straits Point,St. Mary's County
+StormSense,CCHV,cchv,site,Atlantic Coast near Anheuser Busch Coastal Research Center,UVA
+StormSense,LSPV,lspv,site,Potomac River at Leesylvania State Park,Prince William
+StormSense,DPCV,dpcv,site,Deep Creek at Deep Creek Lock Park,USACE
+StormSense,BBIV,bbiv,site,Long Creek Canal at Canal Road,StormSense
+StormSense,HPPV,hppv,site,Elizabeth River at Hunts Pointe Park,StormSense
+StormSense,RDIV,rdiv,site,Atlantic Coast near Rudee Inlet,StormSense
+StormSense,GS01,gs01,web4,Chickahominy River at Mamanahunt,StormSense
+StormSense,GS02,gs02,web4,Pamunkey River at Lay Landing Rd,StormSense
+StormSense,CNRC,cnrc,site,Crows Nest Research Center,StormSense
+StormSense,BRDH,brdh,site,Back River Dandy Haven,StormSense
+StormSense,VIMS,vims,site,Virginia Institute of Marine Science at Gloucester Point,StormSense
+StormSense,TPLD,tpld,site,Town Point Landing,VIMS
+StormSense,WHLH,whlh,site,Winter Harbor Landing,VIMS
+StormSense,RPLP,rplp,site,Roane Point Landing,StormSense
+StormSense,HHMH,hhmh,site,Horn Harbor Marina,VIMS
+StormSense,HRBT,hrbt,site,Bay Tree Creek at Bay Tree Road,HRPDC
+StormSense,HRCS,hrcs,site,Chisman Creek at Seaford Road,HRPDC
+StormSense,HRDP,hrdp,site,Drum Point Creek at Taylor Road,HRPDC
+StormSense,HRBB,hrbb,site,Elizabeth River at Bainbridge Boulevard,HRPDC
+StormSense,HRBF,hrbf,site,Elizabeth River at Battlefield Boulevard,HRPDC
+StormSense,HRLY,hrly,site,Lyons Creek at Hunts Neck Road,HRPDC
+StormSense,HRNW,hrnw,site,Northwest Branch Back River at Little Florida Road,HRPDC
+StormSense,HREC,hrec,site,Easton Cove at Poquoson Avenue,HRPDC
+StormSense,HRSP,hrsp,site,Salt Ponds at Old Buckroe Road,HRPDC
+StormSense,HRWC,hrwc,site,Wallace Creek at Beach Road,HRPDC
+StormSense,HRSW,hrsw,site,Southwest Branch Back River at Charlton Drive,HRPDC
+StormSense,NPHP,nphp,site,James River at Hilton Fishing Pier,Newport News
+StormSense,NPLC,nplc,site,Lucas Creek at Lucas Creek Rd,Newport News
+StormSense,NPSC,npsc,site,Salters Creek at 16th St,Newport News
+StormSense,NPSK,npsk,site,Skiffe's Creek Dam,Newport News
+StormSense,NPSR,npsr,site,Stoney Run at Beechmont Dr,Newport News
+StormSense,VALI,vali,site,Atlantic Ocean at Little Island Pier,Virginia Beach
+StormSense,VACL,vacl,site,Crystal Lake,Virginia Beach
+StormSense,VALR,valr,site,Laskin Rd,Virginia Beach
+StormSense,VACB,vacb,site,London Bridge Creek at Cox's Bridge,Virginia Beach
+StormSense,VALM,valm,site,Long Creek at Lynnhaven Marine,Virginia Beach
+StormSense,VAPH,vaph,site,Pleasure House Creek at Shore Drive,Virginia Beach
+StormSense,VASP,vasp,site,Western Branch Lynnhaven River at Saw Pen Point,Virginia Beach
+StormSense,VAWC,vawc,site,Wolfsnare Creek,Virginia Beach
+StormSense,RESV,resv,site,Jones Creek at Rescue Road,HRPDC
+StormSense,RGIV,rgiv,site,Ragged Island Creek at US 17,HRPDC
+StormSense,BLDM,bldm,site,Anacostia River at Bladensburg,NWS
+Legacy,USAR,usar,web4,"Little Annemessex at Crisfield, MD",
+Legacy,USBB,usbb,web4,"Dawley Corners, Beggars Bridge Creek, Virginia Beach",
+Legacy,USCB,uscb,web4,"Chincoteague Bay Inlet at Chincoteague, VA",
+Legacy,USNR,usnr,web4,"Nansemond River at Rte 460 at Suffolk, VA",
+Legacy,USSC,ussc,web4,"Starling Creek at Port of Saxis at Saxis, VA",
