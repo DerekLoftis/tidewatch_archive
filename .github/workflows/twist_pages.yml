@@ -32,6 +32,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+
       - name: Download the published pages
         env:
           GH_TOKEN: ${{ github.token }}
@@ -71,26 +73,8 @@ jobs:
             cp "$z" "site/twist_$(basename "${z#site/tide_}")"
           done
 
-      - name: Write an index page
-        run: |
-          {
-            echo '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-            echo '<title>Tidewatch TIDE</title>'
-            echo '<body style="font:16px/1.6 system-ui;max-width:720px;margin:2rem auto;padding:0 16px">'
-            echo '<h1>TIDE &mdash; Tidewatch Interactive Diagnostics Explorer</h1>'
-            echo '<p>One self-contained page per station, rebuilt after each monthly build. <a href="tide_all_stations.zip">Download all stations (zip)</a>.</p>'
-            echo '<p>Stations web4 publishes have a second page grading the GitHub stand-in forecast built in parallel with web4 since 29 Nov 2026 (<a href="tide_standin_all_stations.zip">zip</a>), so the two can be compared side by side.</p>'
-            echo '<table><tr><th>Station</th><th>Tidewatch (web4 or GitHub chart)</th><th>GitHub stand-in</th></tr>'
-            for f in site/tide_*.html; do
-              b=$(basename "$f")
-              case "$b" in *_standin.html) continue;; esac
-              st=$(echo "$b" | sed 's/^tide_//; s/\.html$//' | tr 'a-z' 'A-Z' | tr '_' '-')
-              sb="${b%.html}_standin.html"
-              [ -f "site/$sb" ] && sl="<a href=\"$sb\">$st stand-in</a>" || sl=""
-              echo "<tr><td>$st</td><td><a href=\"$b\">$st</a></td><td>$sl</td></tr>"
-            done
-            echo '</table></body>'
-          } > site/index.html
+      - name: Write the index page (operator-grouped, VIMS order)
+        run: python twist/make_index.py --site site --out site/index.html
 
       - uses: actions/configure-pages@v5
         with:
