@@ -28,7 +28,6 @@ USGS,USMB,usmb,web4,Mapleton Bridge,
 USGS,USWN,wnmv,site,West Neck Creek,
 USGS,USBC,usbc,web4,Bailey Creek,
 USGS,USBM,usbm,web4,Bells Mill Creek,
-USGS,USSB,ussb,web4,Nassawadox Creek,
 USGS,GTND,gtnd,site,Georgetown,
 USGS,AXTV,axtv,site,Alexandria,
 USGS,CRSM,crsm,site,Crisfield,
@@ -40,7 +39,6 @@ USGS,RICV,ricv,site,Richmond Locks,
 USGS,ALEV,alev,site,Four Mile Run,
 USGS,USLI,usli,site,Lynnhaven River near Lynnhaven Inlet,
 USGS,NSWV,nswv,site,Nassawadox Creek near Bayford,
-USGS,RAPV,rapv,site,Rappahannock River at Tappahannock,
 USGS,LABV,labv,site,SW Branch Back River at Langley Marina,
 USGS,HPKV,hpkv,site,Cameron Run at Huntington,
 USGS,CHVM,chvm,site,Beaverdam Creek near Cheverly,
@@ -68,6 +66,7 @@ StormSense,SGSM,sgsm,site,St. George Creek at Straits Point,St. Mary's County
 StormSense,CCHV,cchv,site,Atlantic Coast near Anheuser Busch Coastal Research Center,UVA
 StormSense,LSPV,lspv,site,Potomac River at Leesylvania State Park,Prince William
 StormSense,DPCV,dpcv,site,Deep Creek at Deep Creek Lock Park,USACE
+StormSense,RAPV,rapv,site,Rappahannock River at Tappahannock,VDEM
 StormSense,BBIV,bbiv,site,Long Creek Canal at Canal Road,StormSense
 StormSense,HPPV,hppv,site,Elizabeth River at Hunts Pointe Park,StormSense
 StormSense,RDIV,rdiv,site,Atlantic Coast near Rudee Inlet,StormSense

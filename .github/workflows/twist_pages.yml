@@ -45,6 +45,13 @@ jobs:
           gh release download twist-pages -R "$GITHUB_REPOSITORY" -D site \
             -p 'twist_*.html' -p 'twist_*all_stations.zip' || true
           [ "$(ls site | wc -l)" -gt 0 ]
+          # stations taken off TIDE (twist/removed.txt): no page, and out of the zips
+          for id in $(grep -v '^#' twist/removed.txt); do
+            rm -f site/tide_${id}.html site/tide_${id}_standin.html site/twist_${id}.html site/twist_${id}_standin.html
+            for z in site/*all_stations.zip; do
+              [ -e "$z" ] && zip -dq "$z" "tide_${id}.html" "tide_${id}_standin.html" "twist_${id}.html" "twist_${id}_standin.html" || true
+            done
+          done
           ls site | wc -l
 
       - name: Rename pre-rename files and write twist_ redirects

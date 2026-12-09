@@ -1,0 +1,6 @@
+# Stations taken off TIDE: their pages are deleted from release twist-pages (twist.yml) and left
+# out of the Pages site and its zips (twist_pages.yml). One page id per line (lowercase, as in tide_<id>.html).
+# ussb/ncsv: USGS 01484812 is the gauge NSWV already shows; web4's USSB series is Hampton River's
+# (USHR) moved 0.347 ft (Derek, 2026-12-09: remove NCSV, keep NSWV)
+ussb
+ncsv
