@@ -238,7 +238,16 @@ function init(){
   const fillMonths=(y,pick)=>{const ms=months.filter(m=>m.slice(0,4)===y);
     $("month").innerHTML=ms.map(m=>`<option value="${m}">${monthLabel(m)}</option>`).join("");
     $("month").value=pick&&ms.includes(pick)?pick:ms[ms.length-1]};
-  const last=months[months.length-1];
+  // URL options: ?month=YYYY-MM, or ?month=MM|name (+ optional ?year=YYYY)
+  const MN={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+  let want=null;const qm=(q.get("month")||"").toLowerCase(),qy=(q.get("year")||"").trim();
+  if(/^\d{4}-\d{1,2}$/.test(qm))want=qm.slice(0,4)+"-"+qm.split("-")[1].padStart(2,"0");
+  else{const n=/^\d{1,2}$/.test(qm)?+qm:MN[qm.slice(0,3)];
+    if(n){const mm=String(n).padStart(2,"0");
+      const c=months.filter(m=>m.slice(5)===mm&&(!qy||m.slice(0,4)===qy));want=c[c.length-1]||null}
+    else if(qy){const c=months.filter(m=>m.slice(0,4)===qy);want=c[c.length-1]||null}}
+  if(want&&!months.includes(want))want=null;
+  const last=want||months[months.length-1];
   $("year").value=last.slice(0,4);fillMonths(last.slice(0,4),last);
   $("year").onchange=()=>{fillMonths($("year").value);loadMonth($("month").value)};
   $("month").onchange=()=>loadMonth($("month").value);
@@ -247,6 +256,9 @@ function init(){
   $("v-runs").onclick=()=>setView("runs");$("v-report").onclick=()=>setView("report");
   $("optOthers").onchange=drawRun;$("optTide").onchange=drawRun;
   loadMonth($("month").value);
+  // URL option: ?view=report (or ?report=1) opens on the monthly accuracy report
+  const v=(q.get("view")||"").toLowerCase();
+  if(v==="report"||v==="monthly"||q.get("report")==="1")setView("report");
 }
 function loadMonth(m){
   state.month=m;state.data=DIAG.months[m].station;OBS=obsMap();
