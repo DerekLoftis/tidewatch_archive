@@ -113,3 +113,11 @@ jobs:
           while read -r aid; do
             gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$aid"
           done
+          # pages of stations taken off TIDE (twist/removed.txt)
+          for id in $(grep -v '^#' twist/removed.txt); do
+            gh api "repos/$GITHUB_REPOSITORY/releases/tags/twist-pages" \
+              --jq ".assets[] | select(.name | test(\"^(tide|twist)_${id}(_standin)?\\\\.html$\")) | .id" | \
+            while read -r aid; do
+              gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$aid"
+            done
+          done
