@@ -54,6 +54,21 @@ jobs:
           done
           ls site | wc -l
 
+      - name: Pages under new station ids that a monthly build has not written yet
+        run: |
+          # twist/id_renames.json: a renamed station's page is copied to its new id
+          # (tide_usln_x.html -> tide_ltcv_x.html) until the next monthly build writes it
+          python - <<'PY'
+          import json, os, shutil
+          ren = json.load(open("twist/id_renames.json"))["renames"]
+          for old, new in ren.items():
+              for suf in ("", "_standin"):
+                  o = f"site/tide_{old.lower().replace('-', '_')}{suf}.html"
+                  n = f"site/tide_{new.lower().replace('-', '_')}{suf}.html"
+                  if os.path.exists(o) and not os.path.exists(n):
+                      shutil.copy(o, n); print("copied", o, "->", n)
+          PY
+
       - name: Rename pre-rename files and write twist_ redirects
         run: |
           # any twist_* file without a tide_* replacement becomes the tide_* file

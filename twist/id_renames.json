@@ -19,6 +19,7 @@
   "USBM": "BMCV",
   "USPA": "EREV",
   "GS01": "CRAM",
-  "GS02": "PRLL"
+  "GS02": "PRLL",
+  "USLN-X": "LTCV-X"
  }
 }
