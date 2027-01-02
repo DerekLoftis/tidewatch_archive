@@ -1,0 +1,2 @@
+cycle,fetched_utc,job,file,url,http_status,bytes,sha256,last_modified,status,note,station,datum,first_time,last_time
+2027-01-01T12Z,2027-01-02T00:08:13+00:00,models:stofs3d,models/stofs3d/2027/01/2027-01-01T12Z/stofs_3d_atl.t12z.points.cwl.shef.gz,https://noaa-nos-stofs3d-pds.s3.amazonaws.com/STOFS-3D-Atl/stofs_3d_atl.20270101/stofs_3d_atl.t12z.points.cwl.shef,200,309243,51924fe09a66a71eccae9abe7a1aa6946fea556e0a7742b966001c5e700240d2,2027-01-01T20:02:50+00:00,ok,,,,,
